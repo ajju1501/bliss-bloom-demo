@@ -156,6 +156,37 @@ h2.big{font-size:clamp(28px,4vw,46px);font-weight:500;letter-spacing:-.03em;max-
 .rpill{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;font-family:Figtree,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;background:#ffffff14;border-radius:99px;padding:6px 12px;margin-left:8px}
 .rpill b{color:#f5c451}
 .lcol{display:flex;flex-direction:column;gap:14px}
+.hcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.hcat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.hcat:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px #3b2a6b99}
+.hcat .p{display:block;aspect-ratio:4/3;background:var(--lav2);overflow:hidden}
+.hcat .p img,.hcat .p .illo{width:100%;height:100%;object-fit:cover;display:block}
+.hcat .t{display:flex;flex-direction:column;padding:10px 12px 12px}
+.hcat b{font-family:Fraunces,serif;font-size:17px;font-weight:600}
+.hcat .t span{font-size:13px;color:var(--lav);font-weight:600}
+.mx{scroll-margin-top:66px;margin-top:22px;background:var(--plum,#2a2140);color:#f1ecfa;border-radius:26px;padding:0 clamp(16px,3vw,36px) clamp(20px,3vw,36px);--line:#46395f;animation:mxin .25s ease-out}
+@keyframes mxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mxbar{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:10px;padding:16px 0 12px;background:var(--plum,#2a2140);border-bottom:1px solid #ffffff1a;margin-bottom:14px}
+.mxtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.mxtabs button{flex:none;border:1.5px solid #ffffff33;background:none;color:#e6def7;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;min-height:40px}
+.mxtabs button.on{background:#f5c451;border-color:#f5c451;color:#2a2140}
+.mxx{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #ffffff33;background:none;color:#fff;font-size:16px}
+.mxlegend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#c9bde0}
+.mxlegend>span{display:inline-flex;align-items:center;gap:6px}
+.mxh{font-size:clamp(26px,3vw,34px);margin:20px 0 4px;padding-bottom:14px;border-bottom:1px solid #ffffff1a}
+.mxsec{scroll-margin-top:140px;padding-top:18px}
+.mxsec h4{margin:0 0 6px;color:#f5c451;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.mxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
+.mxi{padding:12px 0 14px;border-bottom:1px dashed #ffffff1a}
+.mxi.out{opacity:.55}
+.mxi .tags{display:flex;gap:6px;margin-bottom:6px}
+.mtag{display:inline-block;background:#e9805a;color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mtag.so{background:#b8406f}
+.mxi .nm{font-family:Fraunces,serif;font-weight:600;font-size:17px;display:flex;align-items:center;gap:2px}
+.mxi p{margin:4px 0 0;font-size:14px;color:#c9bde0;line-height:1.45}
+.mx .veg{background:#fff}
+@media(max-width:900px){.mxgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mxgrid{grid-template-columns:minmax(0,1fr)}.mxbar{top:60px}.mxx{display:none}.mxtabs{gap:6px}.mxtabs button{padding:8px 9px;font-size:12px;letter-spacing:.01em;min-height:38px}.hcats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hrs{background:var(--plum);color:#fff;border-radius:20px;padding:22px}
 .hrs h3{color:#f5c451;font-size:17px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
 .hrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -386,7 +417,7 @@ table.bills .n{text-align:right;white-space:nowrap}
 <div class="facts"><div><b data-c="rating"></b><span>Google rating</span></div><div><b data-c="reviews"></b><span>Google reviews</span></div><div><b>6 AM</b><span>Opens daily</span></div></div></div>
 <div class="apics" id="aboutPics"></div></section>
 <section class="hsec" id="why"><p class="kick">Why guests come back</p><h2 class="big">What people mention most</h2><div class="why" id="whyList"></div><p class="mut sm" style="margin-top:10px">From the café's public Google reviews.</p></section>
-<section class="hsec" id="hmenu"><div class="shd"><div><p class="kick">Our menu</p><h2 class="big">Something for every craving</h2></div><p class="mut sm">Prices are on the QR menu at your table.</p></div><div class="hm" id="hmList"></div></section>
+<section class="hsec" id="hmenu"><div class="shd"><div><p class="kick">Our menu</p><h2 class="big">Something for every craving</h2></div><button class="pillb solid" id="mxOpen" data-act="mxtoggle" aria-controls="mx" aria-expanded="false">View full menu</button></div><p class="mut sm" style="margin-top:8px">Tap a category to see its dishes.</p><div class="hcats" id="hmList"></div><div class="mx" id="mx" hidden></div></section>
 <section class="hsec" id="photos"><p class="kick">Moments at the café</p><h2 class="big">Coffee, food and good company</h2><div class="gal" id="gal"></div><a class="pillb ghostb" id="galLink" href="#" target="_blank" rel="noopener" style="margin-top:18px;display:inline-flex;align-items:center">See more on Google Maps</a></section>
 <section class="dark" id="hrev"><div class="hsec"><div class="shd"><div><p class="kick">Customer reviews</p><h2 class="big">What guests say <span class="rpill"><b data-c="rating"></b> ★ on Google</span></h2></div><a class="link" id="revLink" href="#" target="_blank" rel="noopener">Read all reviews on Google ›</a></div><div class="hrv" id="hrvList"></div><p class="sm" id="revNote" style="margin-top:12px;opacity:.75"></p></div></section>
 <section class="hsec" id="book"><div class="bk"><div><p class="kick">Reservations</p><h2 class="big">Book a table</h2><p class="mut" style="max-width:40ch;margin-top:10px">Coming with family or friends? Send a request and the café will confirm by phone or WhatsApp. When you arrive, scan the QR on your table to order.</p></div>
@@ -543,7 +574,38 @@ const MENU0=[
 {id:'m15',c:'Desserts',n:'Brownie with ice cream',d:'Served warm',p:160,v:1},
 {id:'m16',c:'Fast food',n:'Margherita pizza',d:'8 inch, thin crust',p:220,v:1},
 {id:'m17',c:'Fast food',n:'Crispy chicken burger',d:'With fries',p:180,v:0},
-{id:'m18',c:'Fast food',n:'White sauce pasta',d:'Penne, veggies, cheese',p:200,v:1}];
+{id:'m18',c:'Fast food',n:'White sauce pasta',d:'Penne, veggies, cheese',p:200,v:1},
+{id:'m19',c:'Coffee',n:'Cappuccino',d:'Espresso with steamed, frothy milk',p:110,v:1},
+{id:'m20',c:'Coffee',n:'Café latte',d:'Smooth espresso with lots of milk',p:120,v:1},
+{id:'m21',c:'Coffee',n:'Masala chai',d:'Ginger, cardamom and tea leaves, boiled the Irani way',p:30,v:1,tag:'Morning pick'},
+{id:'m22',c:'Coffee',n:'Lemon tea',d:'Light black tea with fresh lemon',p:35,v:1},
+{id:'m23',c:'Coffee',n:'Hot chocolate',d:'Rich cocoa, topped with cream',p:130,v:1},
+{id:'m24',c:'Starters',n:'Chilli paneer',d:'Paneer cubes tossed with peppers in a spicy sauce',p:230,v:1},
+{id:'m25',c:'Starters',n:'Veg manchurian',d:'Vegetable balls in a tangy soy-garlic gravy',p:190,v:1},
+{id:'m26',c:'Starters',n:'Crispy corn',d:'Golden fried sweet corn with onion and chilli',p:170,v:1},
+{id:'m27',c:'Starters',n:'Chicken 65',d:'Spicy fried chicken with curry leaves',p:260,v:0,tag:'Spicy'},
+{id:'m28',c:'Starters',n:'Chicken lollipop',d:'Frenched wings with schezwan dip',p:280,v:0},
+{id:'m29',c:'Starters',n:'Egg chilli',d:'Boiled eggs tossed with onion, capsicum and chilli',p:180,v:0},
+{id:'m30',c:'Biryani',n:'Mutton dum biryani',d:'Slow-cooked mutton, long-grain rice',p:360,v:0},
+{id:'m31',c:'Biryani',n:'Paneer biryani',d:'Spiced paneer layered with basmati rice',p:240,v:1},
+{id:'m32',c:'Biryani',n:'Veg dum biryani',d:'Seasonal vegetables, saffron and fried onions',p:210,v:1},
+{id:'m33',c:'Chinese',n:'Veg manchow soup',d:'Hot soup with crispy noodles on top',p:120,v:1},
+{id:'m34',c:'Chinese',n:'Hot and sour soup',d:'Spicy, tangy and warming',p:120,v:1},
+{id:'m35',c:'Chinese',n:'Egg fried rice',d:'Wok-tossed rice with scrambled egg',p:190,v:0},
+{id:'m36',c:'Chinese',n:'Chicken fried rice',d:'Wok-tossed with chicken and spring onion',p:220,v:0},
+{id:'m37',c:'Chinese',n:'Schezwan noodles',d:'Spicy schezwan sauce, crunchy vegetables',p:200,v:1},
+{id:'m38',c:'Chinese',n:'Veg hakka noodles',d:'Classic stir-fried noodles',p:180,v:1},
+{id:'m39',c:'Fast food',n:'Veg club sandwich',d:'Triple-layer, grilled, with fries',p:170,v:1},
+{id:'m40',c:'Fast food',n:'Paneer tikka sandwich',d:'Tandoori paneer, mint mayo',p:190,v:1},
+{id:'m41',c:'Fast food',n:'Peri peri fries',d:'Crispy fries with peri peri spice',p:130,v:1},
+{id:'m42',c:'Fast food',n:'Chicken pizza',d:'BBQ chicken, onion and cheese',p:280,v:0},
+{id:'m43',c:'Drinks',n:'Fresh lime soda',d:'Sweet or salted',p:70,v:1},
+{id:'m44',c:'Drinks',n:'Mango shake',d:'Made with ripe mangoes',p:140,v:1},
+{id:'m45',c:'Drinks',n:'Chocolate shake',d:'Thick chocolate, whipped cream',p:150,v:1},
+{id:'m46',c:'Drinks',n:'Watermelon juice',d:'Fresh, no added sugar',p:100,v:1},
+{id:'m47',c:'Desserts',n:'Chocolate lava cake',d:'Warm cake with a gooey centre',p:150,v:1,tag:'Chef’s pick'},
+{id:'m48',c:'Desserts',n:'Gulab jamun',d:'Two pieces, served warm',p:80,v:1},
+{id:'m49',c:'Desserts',n:'Sizzling brownie',d:'Brownie on a hot plate with chocolate sauce',p:190,v:1}];
 let MENU=MENU0.map(m=>({...m})),CATLIST=['Coffee','Starters','Biryani','Chinese','Fast food','Drinks','Desserts'],mid=100;
 const byId={};const reindex=()=>MENU.forEach(m=>byId[m.id]=m);reindex();
 const cats=()=>['All',...CATLIST.filter(c=>MENU.some(m=>m.c===c))];
@@ -595,7 +657,21 @@ function fillConfig(){document.querySelectorAll('[data-c]').forEach(e=>e.textCon
  $('gal').innerHTML=[['m5','Seating area','w2'],['m1','Filter coffee being poured',''],['m7','Filter coffee on the table',''],['m3','Chicken starter',''],['m4','Chilli chicken','']].map(([k,a,c])=>`<div class="${c}">${pic(k,a)}</div>`).join('');
  $('map').innerHTML=`<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#ece5fb"/>${[[0,120,600,60],[0,300,600,330],[140,0,200,400],[430,0,380,400]].map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}" stroke="#fff" stroke-width="10"/>`).join('')}<path d="M-20 260C150 220 320 250 620 180" stroke="#fff" stroke-width="26"/><path d="M-20 260C150 220 320 250 620 180" stroke="#d9cdf6" stroke-width="2" stroke-dasharray="14 10"/>${[[40,30,80,60],[230,20,150,70],[470,40,110,50],[40,330,70,50],[250,300,110,70],[470,250,100,90]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#dcd2f4"/>`).join('')}<circle cx="330" cy="150" r="70" fill="#7b5fc7" opacity=".12"/><path d="M330 168s-34-30-34-56a34 34 0 0 1 68 0c0 26-34 56-34 56z" fill="#7b5fc7"/><circle cx="330" cy="112" r="12" fill="#fff"/><text x="330" y="205" text-anchor="middle" font-family="Figtree,sans-serif" font-size="18" font-weight="700" fill="#241c33" paint-order="stroke" stroke="#ece5fb" stroke-width="6">${esc(CAFE.name)}</text></svg>`;}
 
-function renderHomeMenu(){$('hmList').innerHTML=CATLIST.filter(c=>MENU.some(m=>m.c===c)).map(c=>`<div class="hmc"><div class="hmp">${pic(CATPIC[c]||'plate',c)}</div><h3>${esc(c)}</h3><ul>${MENU.filter(m=>m.c===c).map(m=>`<li><span class="veg ${m.v?'':'nv'}"></span>${esc(m.n)}${m.out?'<span class="so">Sold out today</span>':m.tag?`<span class="tg">${esc(m.tag)}</span>`:''}</li>`).join('')}</ul></div>`).join('');}
+const MGROUPS=[['Food',['Starters','Biryani','Chinese','Fast food']],['Coffee & tea',['Coffee']],['Drinks & sweets',['Drinks','Desserts']]];
+const MX={open:false,tab:'Food'};
+const mxCats=g=>{const other=MGROUPS.slice(1).flatMap(x=>x[1]);const cs=g==='Food'?CATLIST.filter(c=>!other.includes(c)):MGROUPS.find(x=>x[0]===g)[1].filter(c=>CATLIST.includes(c));return cs.filter(c=>MENU.some(m=>m.c===c));};
+const mxGroup=c=>(MGROUPS.slice(1).find(x=>x[1].includes(c))||MGROUPS[0])[0];
+function renderHomeMenu(){const cs=CATLIST.filter(c=>MENU.some(m=>m.c===c));
+ $('hmList').innerHTML=cs.map(c=>{const n=MENU.filter(m=>m.c===c).length;return `<button class="hcat" data-mxcat="${esc(c)}" aria-controls="mx"><span class="p">${pic(CATPIC[c]||'plate',c)}</span><span class="t"><b>${esc(c)}</b><span>${n} dish${n>1?'es':''} ›</span></span></button>`;}).join('');
+ renderMx();}
+function renderMx(){const mx=$('mx');if(!mx)return;mx.hidden=!MX.open;$('mxOpen').textContent=MX.open?'Hide full menu':'View full menu';$('mxOpen').setAttribute('aria-expanded',MX.open);if(!MX.open)return;
+ const cs=mxCats(MX.tab);
+ mx.innerHTML=`<div class="mxbar"><div class="mxtabs" role="tablist">${MGROUPS.map(([g])=>`<button role="tab" aria-selected="${g===MX.tab}" class="${g===MX.tab?'on':''}" data-mxtab="${esc(g)}">${esc(g)}</button>`).join('')}</div><button class="mxx" data-act="mxclose" aria-label="Close menu">✕</button></div>
+ <div class="mxlegend"><span><span class="veg"></span>Veg</span><span><span class="veg nv"></span>Non-veg</span><span><span class="mtag">Bestseller</span>House favourite</span></div>
+ <h3 class="mxh">${esc(MX.tab)}</h3>
+ ${cs.map(c=>`<div class="mxsec" id="mx-${c.replace(/\W+/g,'-')}"><h4>${esc(c)}</h4><div class="mxgrid">${MENU.filter(m=>m.c===c).map(m=>`<div class="mxi${m.out?' out':''}">${m.tag||m.out?`<div class="tags">${m.tag?`<span class="mtag">${esc(m.tag)}</span>`:''}${m.out?'<span class="mtag so">Sold out today</span>':''}</div>`:''}<div class="nm"><span class="veg ${m.v?'':'nv'}" title="${m.v?'Veg':'Non-veg'}"></span>${esc(m.n)}</div>${m.d?`<p>${esc(m.d)}</p>`:''}</div>`).join('')}</div></div>`).join('')}
+ <p class="mut sm" style="margin-top:8px">Prices are on the QR menu at your table.</p>`;}
+function openMx(tab,cat){MX.open=true;MX.tab=tab;renderMx();const go=()=>{const t=cat?document.getElementById('mx-'+cat.replace(/\W+/g,'-')):$('mx');t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});};requestAnimationFrame(go);}
 function renderHomeStatic(){$('zLink').href=CAFE.zomato;$('sLink').href=CAFE.swiggy;$('revLink').href=CAFE.maps;$('revNote').textContent=CAFE.revNote;
  $('hrvList').innerHTML=CAFE.homeReviews.map(r=>`<div class="rv"><span class="ff" style="font-size:44px;line-height:.6;color:var(--lav)">“</span><p>${esc(r.txt)}</p><footer><span class="ini">${esc(r.who.slice(0,1))}</span><span><b>${esc(r.who)}</b><br><span class="mut sm">${esc(r.meta)}</span></span></footer></div>`).join('');
  $('bg').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i===1?'selected':''}>${i+1} ${i?'guests':'guest'}</option>`).join('');
@@ -749,6 +825,8 @@ async function pdf(){const b=G.bill;if(!window.jspdf){toast('PDF tool did not lo
 // ---------- events ----------
 document.addEventListener('click',e=>{const el=e.target.closest('button,a[data-nav]');if(!el)return;const d=el.dataset;
  if(d.nav){e.preventDefault();if(d.nav==='mobile'&&matchMedia('(max-width:760px)').matches){go('mobile');setTimeout(()=>enterFull(),30);return}go(d.nav);return}
+ if(d.mxcat){openMx(mxGroup(d.mxcat),d.mxcat);return}
+ if(d.mxtab){MX.tab=d.mxtab;renderMx();$('mx').scrollIntoView({block:'start'});return}
  if(d.scroll){$(d.scroll).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(d.tb){S.sel=+d.tb;renderDash();if(matchMedia('(max-width:1000px)').matches)$('billp').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.filter){S.filter=d.filter;renderBoard();return}
@@ -782,6 +860,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a[data-n
  if(a==='addcat'){let n='New section',i=2;while(CATLIST.includes(n))n='New section '+i++;CATLIST.push(n);S.catEdit=true;renderMenu();const ins=document.querySelectorAll('[data-catname]');const last=ins[ins.length-1];last&&(last.focus(),last.select());}
  if(a==='editmenu'){S.catEdit=!S.catEdit;renderMenu();}
  if(a==='delcat'){const c=CATLIST[+d.ci];MENU=MENU.filter(m=>m.c!==c);CATLIST.splice(+d.ci,1);renderAll();}
+ if(a==='mxtoggle'){if(MX.open){MX.open=false;renderMx();}else openMx(MX.tab);}
+ if(a==='mxclose'){MX.open=false;renderMx();$('hmenu').scrollIntoView({block:'start'});}
  if(a==='full')enterFull();
  if(a==='guestlink')go('table-'+G.t);
  if(a==='exitfull')exitFull();
